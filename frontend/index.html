@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="IRIS Document AI: analiza documentos y conversa con una IA basada en su contenido.">
+  <title>IRIS Document AI — MJD Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div id="app-background" class="app-background" data-preset="official" aria-hidden="true">
+    <div id="wallpaper-overlay" class="wallpaper-overlay"></div>
+    <div id="wallpaper-ambient" class="wallpaper-ambient"></div>
+  </div>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal">
+      <a class="brand" href="#home" data-page="home" aria-label="IRIS Document AI, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3.5 19 13l9.5 3-9.5 3-3 9.5L13 19l-9.5-3L13 13l3-9.5Z"/><circle cx="16" cy="16" r="3"/></svg>
+        </span>
+        <span class="brand-copy"><strong>IRIS</strong><small>DOCUMENT AI</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button class="nav-link active" type="button" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/></svg>Inicio</button>
+        <button class="nav-link" type="button" data-page="analyzer"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Analizador</button>
+        <button class="nav-link" type="button" data-page="documents"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>Mis documentos<span id="documents-count" class="nav-count">0</span></button>
+        <div class="nav-divider"></div>
+        <div class="nav-caption">ANÁLISIS ACTUAL</div>
+        <button class="nav-link" type="button" data-result="summary"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Resumen ejecutivo</button>
+        <button class="nav-link" type="button" data-result="ideas"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14.5a7 7 0 1 1 8 0c-.8.6-1 1.2-1 2.5h-6c0-1.3-.2-1.9-1-2.5Z"/></svg>Ideas principales</button>
+        <button class="nav-link" type="button" data-result="insights"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></svg>Información relevante</button>
+        <button class="nav-link" type="button" data-result="preview"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h6"/></svg>Vista previa</button>
+        <div class="nav-divider"></div>
+        <button class="nav-link" type="button" data-page="history"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="3" cy="7" r=".5"/><circle cx="3" cy="12" r=".5"/><circle cx="3" cy="17" r=".5"/></svg>Conversaciones</button>
+        <button class="nav-link" type="button" data-page="notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>Notificaciones<span id="notification-count" class="nav-count hidden">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-spark">✦</span><div><strong>Privacidad primero</strong><small>Archivos temporales en memoria</small></div></div>
+        <button class="nav-link" type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mi perfil<span class="future-label">PRÓXIMAMENTE</span></button>
+        <button class="nav-link" type="button" data-page="settings"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 .2 1.7Z"/></svg>Configuración</button>
+        <button class="nav-link" type="button" data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Acerca de IRIS</button>
+        <div class="profile-chip"><span class="profile-avatar">M</span><span><strong>MJD Labs</strong><small>IRIS Document AI</small></span><span class="profile-version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+        <div class="breadcrumb"><span>MJD Labs</span><b>/</b><strong id="breadcrumb-current">Inicio</strong></div>
+        <div class="topbar-right">
+          <span class="secure-status"><i></i> Entorno privado</span>
+          <button id="top-theme-toggle" class="top-icon-button contrast-toggle" type="button" data-contrast-mode="auto" data-state-mark="A" aria-label="Contraste automático: analiza el wallpaper. Cambiar modo de contraste." title="Contraste automático">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg>
+          </button>
+          <button class="profile-avatar top-avatar" type="button" data-page="about" aria-label="Acerca de MJD Labs">M</button>
+        </div>
+      </header>
+      <div id="notice" class="notice toast-notice hidden" role="status" aria-live="polite"></div>
+
+      <div class="page-content">
+        <section id="page-home" class="page-view">
+          <div class="hero-card">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-spark">✦</span> INTELIGENCIA DOCUMENTAL</div><h1>Tu conocimiento,<br><span>enfocado.</span></h1><p>Analiza, comprende y conversa con tus documentos. IRIS transforma información compleja en claridad.</p><button class="button button-primary" type="button" data-page="analyzer">Abrir analizador <span>→</span></button></div>
+            <div class="hero-emblem" aria-hidden="true"><div class="emblem-ring ring-a"></div><div class="emblem-ring ring-b"></div><div class="emblem-core">I</div><span class="emblem-star star-a">✦</span><span class="emblem-star star-b">·</span></div>
+            <div class="hero-signature"><span>IRIS</span><i></i><span>BY MJD LABS</span></div>
+          </div>
+          <div class="home-section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Un espacio para pensar mejor</h2></div><span class="version-pill">DOCUMENT AI · V1.0</span></div>
+          <div class="feature-grid">
+            <button class="feature-card" type="button" data-page="analyzer"><span class="feature-icon violet">↥</span><strong>Analiza un documento</strong><small>Sube un PDF o TXT y obtén su resumen, ideas y datos clave.</small><span class="feature-link">Comenzar <b>→</b></span></button>
+            <button class="feature-card" type="button" data-result="summary"><span class="feature-icon blue">◈</span><strong>Explora tus resultados</strong><small>Cambia entre vistas sin volver a procesar el documento.</small><span class="feature-link">Ver análisis <b>→</b></span></button>
+            <button class="feature-card" type="button" data-page="history"><span class="feature-icon teal">⌁</span><strong>Retoma la conversación</strong><small>Consulta el chat contextual de tu documento activo.</small><span class="feature-link">Abrir conversaciones <b>→</b></span></button>
+          </div>
+          <div id="home-active-document" class="home-document hidden"></div>
+        </section>
+
+        <section id="page-analyzer" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ANÁLISIS INTELIGENTE</div><h1>Analizador <span>IRIS</span></h1><p>Sube un documento para descubrir lo que importa.</p></div><span class="engine-badge"><i></i> IA contextual</span></div>
+          <section id="upload-card" class="upload-card" aria-labelledby="upload-heading">
+            <div class="section-heading"><div><span class="step-number">01</span><div><h2 id="upload-heading">Añade un documento</h2><p>PDF o texto plano · hasta 10 MB</p></div></div><span id="upload-step" class="step-status">Esperando archivo</span></div>
+            <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Seleccionar o arrastrar un archivo PDF o TXT">
+              <input id="file-input" type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+              <div class="upload-illustration"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h15l8 8v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z"/><path d="M28 7v9h8M24 33V22m0 0-5 5m5-5 5 5"/></svg></div>
+              <div class="upload-copy"><strong>Arrastra tu archivo aquí <span>o <u>explora</u></span></strong><p>PDF o TXT · máximo 10 MB</p></div>
+              <div class="upload-badges"><span class="file-badge pdf-badge">PDF</span><span class="file-badge txt-badge">TXT</span></div>
+            </div>
+            <div id="file-card" class="file-card hidden"><div class="file-type-icon" id="file-type-icon">PDF</div><div class="file-meta"><strong id="file-name"></strong><span id="file-details"></span></div><span id="file-state" class="file-state"><i></i> Listo para analizar</span><button id="remove-file" class="icon-button" type="button" aria-label="Eliminar documento">×</button></div>
+            <div class="upload-footer"><span><span class="lock-icon">⌑</span> El documento se conserva solo durante esta sesión</span><button id="analyze-button" class="button button-primary" type="button" disabled><span class="button-spark">✦</span> Analizar documento <span class="button-arrow">→</span></button></div>
+          </section>
+          <section id="document-workspace" class="document-workspace hidden">
+            <div class="document-toolbar">
+              <div class="document-identity"><span class="document-mark">▤</span><div><div id="document-name" class="document-name"></div><div class="document-meta"><span id="document-kind"></span><span class="meta-separator">·</span><span id="document-status" class="document-status"><i></i> Listo</span></div></div></div>
+              <div class="document-actions"><button id="reanalyze-button" class="button button-secondary" type="button"><span>↻</span> Analizar</button><button id="clear-button" class="button button-quiet" type="button">Quitar documento</button></div>
+            </div>
+            <nav class="result-tabs" aria-label="Secciones del análisis">
+              <button class="result-tab active" type="button" data-result="summary">Resumen ejecutivo</button>
+              <button class="result-tab" type="button" data-result="ideas">Ideas principales</button>
+              <button class="result-tab" type="button" data-result="insights">Información relevante</button>
+              <button class="result-tab" type="button" data-result="preview">Vista previa</button>
+            </nav>
+            <div id="result-view" class="result-view">
+              <section id="result-summary" class="result-panel">
+                <div class="result-title"><div><div class="eyebrow">VISIÓN GENERAL</div><h2>Resumen ejecutivo</h2></div><span class="ai-chip">IRIS AI</span></div>
+                <article class="content-panel"><h3>En pocas palabras</h3><div id="summary-content" class="summary-content empty-content">Analiza el documento para generar un resumen.</div></article>
+                <article id="conclusions-wrap" class="content-panel conclusions-wrap hidden"><h3>Conclusiones importantes</h3><ul id="conclusions-list" class="bullet-list"></ul></article>
+              </section>
+              <section id="result-ideas" class="result-panel hidden">
+                <div class="result-title"><div><div class="eyebrow">PUNTOS CLAVE</div><h2>Ideas principales</h2></div></div>
+                <div class="result-intro">Las ideas esenciales extraídas del contenido del documento.</div>
+                <ol id="ideas-list" class="ideas-list"></ol>
+              </section>
+              <section id="result-insights" class="result-panel hidden">
+                <div class="result-title"><div><div class="eyebrow">DATOS DEL DOCUMENTO</div><h2>Información relevante</h2></div></div>
+                <div id="insights-content" class="insights-grid"></div>
+              </section>
+              <section id="result-preview" class="result-panel hidden">
+                <div class="result-title"><div><div class="eyebrow">FUENTE ORIGINAL</div><h2>Vista previa</h2><p id="preview-caption">Contenido extraído del archivo</p></div><span id="preview-pages" class="preview-pages"></span></div>
+                <pre id="preview-content" class="preview-content">Carga un documento para consultar el texto extraído.</pre>
+                <div id="preview-truncated" class="preview-truncated hidden">Vista previa limitada a los primeros 3.000 caracteres</div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section id="page-documents" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">TU WORKSPACE</div><h1>Mis documentos</h1><p>Documentos disponibles durante esta sesión.</p></div><button class="button button-primary" type="button" data-page="analyzer">Añadir documento <span>+</span></button></div>
+          <div id="documents-list" class="collection-view"></div>
+        </section>
+
+        <section id="page-history" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">IRIS · CHAT CONTEXTUAL</div><h1>Conversaciones</h1><p>Historial de la conversación del documento activo en esta sesión.</p></div><button class="button button-secondary" type="button" data-chat-open>Abrir chat IRIS <span>↗</span></button></div>
+          <div id="history-content" class="conversation-history"></div>
+        </section>
+
+        <section id="page-notifications" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ACTIVIDAD DE LA SESIÓN</div><h1>Notificaciones</h1><p>Eventos de carga y análisis de esta sesión.</p></div><button id="clear-notifications" class="button button-quiet" type="button">Limpiar notificaciones</button></div>
+          <div id="notifications-list" class="collection-view"></div>
+        </section>
+
+        <section id="page-profile" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">CUENTA</div><h1>Mi perfil</h1><p>Identidad y preferencias del espacio de trabajo.</p></div></div>
+          <article class="content-panel future-panel"><div class="feature-icon violet">M</div><div><h2>Perfil personal</h2><p>IRIS está ejecutándose en modo local sin autenticación. La gestión real de perfiles estará disponible cuando se incorpore el sistema de cuentas.</p><span class="future-label">AUTENTICACIÓN NO CONFIGURADA</span></div></article>
+        </section>
+
+        <section id="page-settings" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">PREFERENCIAS</div><h1>Configuración</h1><p>Personaliza tu experiencia en este navegador.</p></div></div>
+          <section class="appearance-card theme-settings">
+            <div class="appearance-heading"><span class="appearance-icon">◐</span><div><h2>Contraste inteligente</h2><p>Adapta los textos al wallpaper o fija un contraste manual.</p></div></div>
+            <div class="theme-options" role="group" aria-label="Modo de contraste">
+              <button class="theme-option active" type="button" data-contrast="auto" aria-pressed="true">◐ Auto</button>
+              <button class="theme-option" type="button" data-contrast="light" aria-pressed="false">☼ Claro</button>
+              <button class="theme-option" type="button" data-contrast="dark" aria-pressed="false">◑ Oscuro</button>
+            </div>
+          </section>
+          <section class="appearance-card wallpaper-settings">
+            <div class="appearance-heading"><span class="appearance-icon violet">✦</span><div><h2>Fondo de pantalla</h2><p>Personaliza el ambiente de todas las secciones de IRIS.</p></div><span class="local-badge"><i></i> Solo en este dispositivo</span></div>
+            <div class="wallpaper-preview" role="img" aria-label="Vista previa del fondo y superficies de IRIS">
+              <div id="wallpaper-preview-art" class="wallpaper-preview-art"></div>
+              <div id="wallpaper-preview-shade" class="wallpaper-preview-shade"></div>
+              <div id="wallpaper-preview-ambient" class="wallpaper-preview-ambient"></div>
+              <div class="wallpaper-preview-ui">
+                <span class="preview-brand-mark">✦</span><div class="preview-window"><strong>IRIS Document AI</strong><span>Vidrio, luz y claridad</span><div class="preview-skeleton"></div><div class="preview-skeleton short"></div></div>
+              </div>
+              <span id="wallpaper-preview-label" class="wallpaper-preview-label">IRIS Official</span>
+            </div>
+            <div class="appearance-subheading"><div><h3>Fondos IRIS</h3><p>Selecciona un ambiente incluido.</p></div></div>
+            <div class="wallpaper-presets" role="group" aria-label="Fondos predefinidos">
+              <button class="wallpaper-preset active" type="button" data-wallpaper="official" aria-pressed="true"><span class="preset-swatch swatch-official"></span><span>IRIS Official</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="midnight-blue" aria-pressed="false"><span class="preset-swatch swatch-midnight"></span><span>Midnight Blue</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="deep-space" aria-pressed="false"><span class="preset-swatch swatch-space"></span><span>Deep Space</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="purple-nebula" aria-pressed="false"><span class="preset-swatch swatch-nebula"></span><span>Purple Nebula</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="aurora" aria-pressed="false"><span class="preset-swatch swatch-aurora"></span><span>Aurora</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="dark-gradient" aria-pressed="false"><span class="preset-swatch swatch-dark"></span><span>Dark Gradient</span><i>✓</i></button>
+              <button class="wallpaper-preset" type="button" data-wallpaper="light-minimal" aria-pressed="false"><span class="preset-swatch swatch-light"></span><span>Light Minimal</span><i>✓</i></button>
+              <button id="custom-wallpaper-preset" class="wallpaper-preset hidden" type="button" data-wallpaper="custom" aria-pressed="false"><span class="preset-swatch swatch-custom"></span><span>Mi imagen</span><i>✓</i></button>
+            </div>
+            <div class="appearance-subheading upload-heading"><div><h3>Imagen personalizada</h3><p>JPG, PNG o WEBP · máximo 10 MB.</p></div><span class="privacy-hint">⌑ No se sube al servidor</span></div>
+            <input id="wallpaper-file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+            <div class="wallpaper-upload">
+              <button id="choose-wallpaper" class="button button-secondary" type="button"><span>↥</span> Elegir imagen</button>
+              <div id="pending-wallpaper" class="pending-wallpaper hidden"><img id="pending-wallpaper-image" alt="Vista previa de la imagen seleccionada"><div><strong id="pending-wallpaper-name"></strong><small>Vista previa, aún sin aplicar</small></div></div>
+              <div class="wallpaper-upload-actions"><button id="cancel-wallpaper" class="button button-quiet hidden" type="button">Cancelar</button><button id="apply-wallpaper" class="button button-primary" type="button" disabled>Aplicar imagen</button></div>
+            </div>
+            <button id="remove-custom-wallpaper" class="text-action hidden" type="button">Eliminar mi imagen guardada</button>
+            <div class="appearance-subheading controls-heading"><div><h3>Ajustes del fondo</h3><p>Los cambios se aplican al instante.</p></div></div>
+            <div class="wallpaper-controls">
+              <label class="range-control" for="overlay-opacity"><span><strong>Capa de lectura</strong><small>Equilibra el fondo con el contraste de la interfaz.</small></span><span class="range-value"><output id="overlay-value" for="overlay-opacity">24%</output><input id="overlay-opacity" type="range" min="0" max="70" value="24"></span></label>
+              <label class="range-control" for="background-blur"><span><strong>Desenfoque</strong><small>Suaviza el fondo detrás de las superficies de cristal.</small></span><span class="range-value"><output id="blur-value" for="background-blur">1 px</output><input id="background-blur" type="range" min="0" max="12" value="1"></span></label>
+              <label class="range-control" for="ambient-light"><span><strong>Iluminación ambiental</strong><small>Intensidad del resplandor violeta y azul de IRIS.</small></span><span class="range-value"><output id="ambient-value" for="ambient-light">50%</output><input id="ambient-light" type="range" min="0" max="100" value="50"></span></label>
+              <label class="select-control" for="background-position"><span><strong>Posición</strong><small>Encuadre de la imagen en distintas pantallas.</small></span><select id="background-position"><option value="center center">Centro</option><option value="top center">Arriba</option><option value="bottom center">Abajo</option><option value="center left">Izquierda</option><option value="center right">Derecha</option></select></label>
+              <label class="select-control" for="background-fit"><span><strong>Ajuste de imagen</strong><small>Si el recorte sería excesivo, se conserva la imagen completa con un relleno difuminado.</small></span><select id="background-fit"><option value="cover">Cubrir</option><option value="contain">Contener</option></select></label>
+            </div>
+            <div class="wallpaper-footer"><span>Los ajustes se guardan localmente en este navegador.</span><button id="restore-appearance" class="button button-quiet" type="button">Restaurar valores predeterminados</button></div>
+          </section>
+          <article class="settings-row"><div><strong>Almacenamiento de documentos</strong><small>Documentos y conversaciones solo viven en la sesión actual del backend.</small></div><span class="version-pill">TEMPORAL · EN MEMORIA</span></article>
+        </section>
+
+        <section id="page-about" class="page-view hidden">
+          <div class="page-heading"><div><div class="eyebrow">ACERCA DEL PRODUCTO</div><h1>Conoce <span>IRIS</span></h1><p>Inteligencia documental diseñada para dar claridad.</p></div></div>
+          <article class="about-card"><div class="about-brand"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3.5 19 13l9.5 3-9.5 3-3 9.5L13 19l-9.5-3L13 13l3-9.5Z"/><circle cx="16" cy="16" r="3"/></svg></span><div><strong>IRIS Document AI</strong><small>Versión 1.0.0</small></div></div><p>Plataforma inteligente para analizar documentos, generar resúmenes, extraer información y conversar con Inteligencia Artificial. IRIS fundamenta sus respuestas en el documento activo.</p><div class="about-facts"><div><small>DESARROLLADO POR</small><strong>Mijael Damian</strong></div><div><small>MARCA</small><strong>MJD Labs</strong></div><div><small>TECNOLOGÍAS</small><strong>FastAPI · PyMuPDF · Groq · HTML · CSS · JavaScript</strong></div></div></article>
+        </section>
+
+        <footer class="app-footer"><span>© 2026 IRIS Document AI — Developed by <strong>Mijael Damian</strong> <i>|</i> <strong>MJD Labs</strong>.</span><span>Hecho para pensar con claridad <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-label="Abrir chat contextual con IRIS" aria-expanded="false"><span class="launcher-orb">✦</span><span class="launcher-label">Pregunta a IRIS</span><span id="chat-launcher-dot" class="launcher-dot hidden"></span></button>
+  <aside id="chat-widget" class="chat-widget" aria-label="Conversación con IRIS" aria-hidden="true">
+    <header class="chat-header"><div class="iris-avatar"><span>✦</span><i></i></div><div class="chat-agent"><strong>IRIS <span>AI</span></strong><small id="chat-context-label">Asistente documental</small></div><span class="chat-presence"><i></i> En línea</span><button id="chat-close" class="chat-close" type="button" aria-label="Cerrar chat">×</button></header>
+    <div id="chat-messages" class="chat-messages"><div class="chat-welcome"><div class="iris-avatar large"><span>✦</span><i></i></div><strong>Hola, soy IRIS.</strong><p>Pregúntame sobre el documento que estás analizando. Mis respuestas se basan en su contenido.</p></div></div>
+    <form id="chat-form" class="chat-form"><label class="sr-only" for="question-input">Escribe una pregunta para IRIS</label><input id="question-input" type="text" maxlength="2000" placeholder="Pregunta sobre tu documento..." autocomplete="off" disabled><button id="send-button" type="submit" aria-label="Enviar pregunta" disabled>↑</button></form>
+    <div class="chat-disclaimer"><span>⌑</span> Respuestas fundamentadas en el documento activo</div>
+  </aside>
+</body>
+</html>

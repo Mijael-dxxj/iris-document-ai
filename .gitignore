@@ -1,0 +1,28 @@
+.env
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/app/**/__pycache__/
+backend/.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Entorno virtual de la raiz
+/.venv/
+/venv/
+/env/
+
+# Dependencias frontend
+/node_modules/
+/dist/
+
+# Archivos temporales
+.pytest_cache/
+.mypy_cache/
+*.log
+
+# Variables de entorno
+.env.*
+!.env.example
