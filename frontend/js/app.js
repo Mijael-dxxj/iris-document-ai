@@ -1,4 +1,6 @@
-const API_BASE = "http://localhost:8000/api";
+const API_BASE = window.IRIS_CONFIG && typeof window.IRIS_CONFIG.API_BASE === "string"
+  ? window.IRIS_CONFIG.API_BASE.replace(/\/+$/, "")
+  : "";
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_WALLPAPER_BYTES = 10 * 1024 * 1024;
 const APPEARANCE_STORAGE_KEY = "iris-appearance-v1";
@@ -130,11 +132,14 @@ function hideNotice() {
 }
 
 async function request(path, options = {}) {
+  if (!API_BASE) {
+    throw new Error("La URL de la API no está configurada. Define PRODUCTION_API_BASE en frontend/js/config.js.");
+  }
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, options);
   } catch {
-    throw new Error("No se pudo conectar con el backend. Comprueba que esté activo en el puerto 8000.");
+    throw new Error(`No se pudo conectar con la API (${API_BASE}). Comprueba la URL y que el backend esté disponible.`);
   }
   if (!response.ok) {
     let message = `La solicitud falló (${response.status}).`;
